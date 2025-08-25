@@ -1,0 +1,140 @@
+/* Establece la altura de la página completa y elimina el margen por defecto */
+html, body {
+  height: 100%;  /* La altura de todo el documento será 100% */
+  margin: 0;     /* Elimina el margen por defecto del navegador */
+}
+
+/* Estilos básicos para el cuerpo de la página */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Definir la fuente del texto */
+  cursor: pointer;  /* Cambia el cursor a una mano (indica interactividad) */
+}
+
+/* Contenedor central para alinear los elementos en el centro */
+.container {
+  display: flex;                /* Utiliza Flexbox para el diseño */
+  justify-content: center;       /* Centra los elementos horizontalmente */
+  align-items: center;           /* Centra los elementos verticalmente */
+  height: 100%;                  /* La altura del contenedor será el 100% de la pantalla */
+}
+
+/* Estilo para mostrar la puntuación en la parte superior derecha */
+#score {
+  position: absolute;             /* Posición absoluta para colocarlo en un lugar específico */
+  top: 30px;                      /* Coloca el elemento 30px desde la parte superior */
+  right: 30px;                    /* Coloca el elemento 30px desde la parte derecha */
+  font-size: 2em;                 /* Aumenta el tamaño de la fuente */
+  font-weight: 900;               /* Establece un grosor de fuente alto (negrita) */
+}
+
+/* Estilo para el mensaje de introducción en el centro */
+#introduction {
+  width: 200px;                   /* Establece un ancho fijo para el mensaje */
+  height: 150px;                  /* Establece una altura fija para el mensaje */
+  position: absolute;             /* Posición absoluta */
+  font-weight: 600;               /* Establece un grosor de fuente medio */
+  font-size: 0.8em;               /* Tamaño de fuente más pequeño */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Usa una fuente sans-serif */
+  text-align: center;             /* Centra el texto dentro del contenedor */
+  transition: opacity 2s;         /* Aplica una transición suave de opacidad durante 2 segundos */
+}
+
+/* Estilo para el botón de reiniciar (con círculo rojo) */
+#restart {
+  width: 120px;                   /* Define el ancho del botón */
+  height: 120px;                  /* Define la altura del botón */
+  position: absolute;             /* Posición absoluta */
+  border-radius: 50%;             /* Crea un borde redondeado para hacerlo circular */
+  color: white;                   /* Define el color del texto dentro del botón */
+  background-color: red;          /* Establece el color de fondo rojo */
+  border: none;                   /* Elimina el borde por defecto */
+  font-weight: 700;               /* Aplica un grosor de fuente más alto (negrita) */
+  font-size: 1.2em;               /* Aumenta el tamaño de la fuente */
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Usa una fuente sans-serif */
+  display: none;                  /* Hace que el botón esté oculto por defecto */
+  cursor: pointer;               /* Cambia el cursor a una mano (indica que es clickeable) */
+}
+
+/* Estilo para el mensaje de "doble puntaje" (invisible inicialmente) */
+#perfect {
+  position: absolute;             /* Posición absoluta */
+  opacity: 0;                     /* El elemento es invisible por defecto */
+  transition: opacity 2s;         /* Aplica una transición suave de opacidad durante 2 segundos */
+}
+
+/* Inicialmente oculta los elementos de YouTube */
+#youtube,
+#youtube-card {
+  display: none;                  /* Oculta los elementos de YouTube */
+}
+
+/* Estilos específicos cuando la altura de la ventana es mayor a 425px */
+@media (min-height: 425px) {
+  /* Estilo para el logo de YouTube (con animaciones y efectos) */
+  #youtube {
+    z-index: 2;                  /* Asegura que el logo de YouTube esté por encima de otros elementos */
+    display: block;               /* Muestra el logo */
+    width: 100px;                 /* Define el ancho del logo */
+    height: 70px;                 /* Define la altura del logo */
+    position: absolute;           /* Posición absoluta */
+    bottom: 20px;                 /* Coloca el logo 20px desde la parte inferior */
+    left: 20px;                   /* Coloca el logo 20px desde la parte izquierda */
+    background: red;              /* Establece el fondo rojo */
+    border-radius: 50% / 11%;     /* Aplica bordes redondeados */
+    transform: scale(0.8);        /* Escala el logo a un tamaño más pequeño */
+    transition: transform 0.5s;   /* Aplica una transición suave al hacer hover o focus */
+  }
+
+  /* Estilo al hacer hover sobre el logo de YouTube */
+  #youtube:hover,
+  #youtube:focus {
+    transform: scale(0.9);        /* Aumenta ligeramente el tamaño del logo al hacer hover */
+  }
+
+  /* Estilo para el antes del logo de YouTube (forma de triángulo) */
+  #youtube::before {
+    content: "";                  /* No muestra contenido, solo la forma */
+    display: block;               /* Se muestra como un bloque */
+    position: absolute;           /* Posición absoluta */
+    top: 7.5%;                     /* Coloca el triángulo 7.5% desde la parte superior */
+    left: -6%;                     /* Desplaza el triángulo un poco a la izquierda */
+    width: 112%;                   /* Ajusta el ancho */
+    height: 85%;                   /* Ajusta la altura */
+    background: red;              /* Establece el fondo rojo */
+    border-radius: 9% / 50%;      /* Forma un triángulo con bordes redondeados */
+  }
+
+  /* Estilo para el después del logo de YouTube (flecha blanca) */
+  #youtube::after {
+    content: "";                  /* No muestra contenido, solo la flecha */
+    display: block;               /* Se muestra como un bloque */
+    position: absolute;           /* Posición absoluta */
+    top: 20px;                     /* Coloca la flecha 20px desde la parte superior */
+    left: 40px;                    /* Coloca la flecha 40px desde la izquierda */
+    width: 45px;                   /* Ajusta el ancho de la flecha */
+    height: 30px;                  /* Ajusta la altura de la flecha */
+    border: 15px solid transparent; /* Establece bordes transparentes para crear la forma */
+    box-sizing: border-box;       /* Asegura que los bordes no afecten el tamaño total */
+    border-left: 30px solid white; /* Aplica un borde izquierdo blanco para formar la flecha */
+  }
+
+  /* Estilo para ocultar el texto dentro del logo de YouTube */
+  #youtube span {
+    font-size: 0;                  /* Elimina el tamaño de la fuente */
+    position: absolute;            /* Posiciona el texto de manera absoluta */
+    width: 0;                      /* No muestra texto */
+    height: 0;                     /* No muestra texto */
+    overflow: hidden;              /* Oculta cualquier contenido */
+  }
+
+  /* Estilo para mostrar la tarjeta de YouTube al hacer hover sobre el logo */
+  #youtube:hover + #youtube-card {
+    display: block;                /* Muestra la tarjeta de YouTube */
+    position: absolute;            /* Posición absoluta */
+    bottom: 12px;                  /* Coloca la tarjeta 12px desde la parte inferior */
+    left: 10px;                    /* Coloca la tarjeta 10px desde la parte izquierda */
+    padding: 25px 25px 25px 130px; /* Define el padding de la tarjeta */
+    width: 300px;                  /* Define el ancho de la tarjeta */
+    background-color: white;       /* Establece el fondo blanco */
+  }
+}
